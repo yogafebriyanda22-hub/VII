@@ -851,7 +851,7 @@
         
         const totalSkor = (correctAnswers / totalSoal) * 100;
         // Fungsi mengirim data ke Google Sheets
-  const urlJembatan = "https://script.google.com/macros/s/AKfycbyA6j4gagtNY3Z042vF2iH_gQ0a_uWtwDIBol8iEmg2RETYNWccdIjCv8U_jOPSK9yayw/exec"; 
+  const urlJembatan = "https://script.google.com/macros/s/AKfycby_X90A-mSTiG2M2MErg8Xzn5U55cuIn6O4zBzkGpWUVIEvXwLwBOtH4DvLFu1CYsxlAQ/exec"; 
   const dataKuis = {
     nama: nama,
     kelas: kelas,
@@ -860,17 +860,20 @@
 
   fetch(urlJembatan, {
     method: "POST",
+    mode: "no-cors", // <--- Menghindari blokir CORS browser
+    headers: {
+        "Content-Type": "text/plain" // <--- Supaya teks JSON terbaca utuh oleh Apps Script
+    },
     body: JSON.stringify(dataKuis)
-  })
-  .then(response => response.json())
-  .then(result => {
-    if(result.status === "success") {
-      alert("Nilai evaluasi kamu berhasil disimpan ke Google Sheets!");
-    }
-  })
-  .catch(error => {
+})
+.then(() => {
+    // Karena menggunakan no-cors, kita langsung asumsikan data terkirim jika tidak ada error jaringan
+    alert("Nilai evaluasi kamu berhasil dikirim ke Google Sheets!");
+})
+.catch(error => {
+    alert("Waduh, terjadi kesalahan saat mengirim data.");
     console.error("Gagal mengirim data:", error);
-  });
+});
         // Tampilkan hasil di panel bawah
         document.getElementById('outName').innerText = nama;
         document.getElementById('outClass').innerText = kelas;
